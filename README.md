@@ -6,13 +6,23 @@ A Next.js application for managing user waitlists with Clerk authentication and 
 
 First, set up your environment variables:
 
-1. Create a `.env.local` file in the root directory with your Supabase credentials:
+1. Create a `.env.local` file in the root directory with your Supabase and Clerk credentials:
    ```env
+   # Clerk Authentication - Get these from https://dashboard.clerk.com
+   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+   CLERK_SECRET_KEY=your_clerk_secret_key
+   
+   # Supabase Database
    NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
    SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
    ```
 
-2. Set up your Supabase database:
+2. Set up Clerk authentication:
+   - Create a free account at [clerk.com](https://clerk.com)
+   - Create a new application in the Clerk dashboard
+   - Copy the Publishable Key and Secret Key to your environment variables
+
+3. Set up your Supabase database:
    - Create a new Supabase project at [supabase.com](https://supabase.com)
    - Copy your Project URL and Service Role Key to the environment variables
    - Run the migration script in `database_schema/migration_script.sql` in your Supabase SQL editor

@@ -7,6 +7,7 @@ import { useState, useEffect } from "react";
 import { useUser } from "@clerk/nextjs";
 import { Card, CardContent } from "@/components/ui/card";
 import Link from "next/link";
+import Image from "next/image";
 
 const Hero = () => {
   const { user, isLoaded } = useUser();
@@ -21,94 +22,77 @@ const Hero = () => {
 
   return (
     <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-900 via-black to-gray-900">
-      {/* Dotted wave background elements for depth */}
-      <div className="absolute inset-0 overflow-hidden">
-        {/* Dotted wave layers with depth */}
-        <div className="absolute inset-0">
-          {/* Back layer - large, subtle dotted waves */}
-          <div className="absolute top-1/4 left-0 w-full h-1 opacity-20">
-            <div className="w-full h-full bg-gradient-to-r from-transparent via-emerald-500 to-transparent" 
-              style={{
-                backgroundImage: `
-                  radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.4) 1px, transparent 1px),
-                  radial-gradient(circle at 40% 30%, rgba(16, 185, 129, 0.3) 1px, transparent 1px),
-                  radial-gradient(circle at 60% 70%, rgba(16, 185, 129, 0.2) 1px, transparent 1px),
-                  radial-gradient(circle at 80% 40%, rgba(16, 185, 129, 0.3) 1px, transparent 1px)
-                `,
-                backgroundSize: '100px 100px',
-                filter: 'blur(1px)'
-              }}
-            />
-          </div>
-          
-          <div className="absolute top-1/3 left-0 w-full h-1 opacity-15">
-            <div className="w-full h-full bg-gradient-to-r from-transparent via-green-400 to-transparent" 
-              style={{
-                backgroundImage: `
-                  radial-gradient(circle at 10% 60%, rgba(34, 197, 94, 0.3) 1px, transparent 1px),
-                  radial-gradient(circle at 30% 20%, rgba(34, 197, 94, 0.2) 1px, transparent 1px),
-                  radial-gradient(circle at 50% 80%, rgba(34, 197, 94, 0.25) 1px, transparent 1px),
-                  radial-gradient(circle at 70% 30%, rgba(34, 197, 94, 0.2) 1px, transparent 1px),
-                  radial-gradient(circle at 90% 70%, rgba(34, 197, 94, 0.3) 1px, transparent 1px)
-                `,
-                backgroundSize: '120px 120px',
-                filter: 'blur(0.8px)'
-              }}
-            />
-          </div>
-          
-          <div className="absolute top-2/3 left-0 w-full h-1 opacity-10">
-            <div className="w-full h-full bg-gradient-to-r from-transparent via-teal-400 to-transparent" 
-              style={{
-                backgroundImage: `
-                  radial-gradient(circle at 15% 40%, rgba(45, 212, 191, 0.25) 1px, transparent 1px),
-                  radial-gradient(circle at 35% 60%, rgba(45, 212, 191, 0.2) 1px, transparent 1px),
-                  radial-gradient(circle at 55% 20%, rgba(45, 212, 191, 0.15) 1px, transparent 1px),
-                  radial-gradient(circle at 75% 80%, rgba(45, 212, 191, 0.2) 1px, transparent 1px),
-                  radial-gradient(circle at 95% 50%, rgba(45, 212, 191, 0.25) 1px, transparent 1px)
-                `,
-                backgroundSize: '140px 140px',
-                filter: 'blur(0.5px)'
-              }}
-            />
-          </div>
-          
-          {/* Middle layer - medium dotted waves with animation */}
-          <div className="absolute top-1/2 left-0 w-full h-1 opacity-25 animate-pulse">
-            <div className="w-full h-full bg-gradient-to-r from-transparent via-emerald-600 to-transparent" 
-              style={{
-                backgroundImage: `
-                  radial-gradient(circle at 25% 30%, rgba(5, 150, 105, 0.4) 2px, transparent 2px),
-                  radial-gradient(circle at 45% 70%, rgba(5, 150, 105, 0.35) 2px, transparent 2px),
-                  radial-gradient(circle at 65% 40%, rgba(5, 150, 105, 0.4) 2px, transparent 2px),
-                  radial-gradient(circle at 85% 60%, rgba(5, 150, 105, 0.35) 2px, transparent 2px)
-                `,
-                backgroundSize: '80px 80px',
-                filter: 'blur(1.2px)'
-              }}
-            />
-          </div>
-          
-          {/* Front layer - smaller, more detailed dotted waves */}
-          <div className="absolute top-1/5 left-0 w-full h-1 opacity-30">
-            <div className="w-full h-full bg-gradient-to-r from-transparent via-emerald-500 to-transparent" 
-              style={{
-                backgroundImage: `
-                  radial-gradient(circle at 5% 70%, rgba(16, 185, 129, 0.5) 1px, transparent 1px),
-                  radial-gradient(circle at 25% 25%, rgba(16, 185, 129, 0.4) 1px, transparent 1px),
-                  radial-gradient(circle at 45% 75%, rgba(16, 185, 129, 0.45) 1px, transparent 1px),
-                  radial-gradient(circle at 65% 20%, rgba(16, 185, 129, 0.4) 1px, transparent 1px),
-                  radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.5) 1px, transparent 1px),
-                  radial-gradient(circle at 95% 40%, rgba(16, 185, 129, 0.45) 1px, transparent 1px)
-                `,
-                backgroundSize: '60px 60px',
-                filter: 'blur(0.7px)'
-              }}
-            />
-          </div>
-        </div>
+      {/* Highly visible dotted wave background elements for depth */}
+      <div className="absolute inset-0 overflow-hidden z-0">
+        {/* Main dotted background layer - more prominent */}
+        <div 
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `
+              radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.7) 2.5px, transparent 2.5px),
+              radial-gradient(circle at 30% 40%, rgba(16, 185, 129, 0.6) 2.5px, transparent 2.5px),
+              radial-gradient(circle at 50% 60%, rgba(16, 185, 129, 0.8) 2.5px, transparent 2.5px),
+              radial-gradient(circle at 70% 30%, rgba(16, 185, 129, 0.6) 2.5px, transparent 2.5px),
+              radial-gradient(circle at 90% 70%, rgba(16, 185, 129, 0.7) 2.5px, transparent 2.5px),
+              radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.5) 2.5px, transparent 2.5px),
+              radial-gradient(circle at 40% 10%, rgba(16, 185, 129, 0.4) 2.5px, transparent 2.5px),
+              radial-gradient(circle at 60% 90%, rgba(16, 185, 129, 0.5) 2.5px, transparent 2.5px),
+              radial-gradient(circle at 80% 50%, rgba(16, 185, 129, 0.7) 2.5px, transparent 2.5px),
+              radial-gradient(circle at 5% 50%, rgba(16, 185, 129, 0.4) 2.5px, transparent 2.5px),
+              radial-gradient(circle at 95% 20%, rgba(16, 185, 129, 0.5) 2.5px, transparent 2.5px)
+            `,
+            backgroundSize: '70px 70px',
+            opacity: 0.15
+          }}
+        />
         
-        {/* Animated glowing orbs (preserved) */}
+        {/* Second layer with different pattern */}
+        <div 
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `
+              radial-gradient(circle at 15% 30%, rgba(34, 197, 94, 0.6) 2px, transparent 2px),
+              radial-gradient(circle at 25% 70%, rgba(34, 197, 94, 0.4) 2px, transparent 2px),
+              radial-gradient(circle at 45% 25%, rgba(34, 197, 94, 0.5) 2px, transparent 2px),
+              radial-gradient(circle at 65% 75%, rgba(34, 197, 94, 0.3) 2px, transparent 2px),
+              radial-gradient(circle at 85% 40%, rgba(34, 197, 94, 0.5) 2px, transparent 2px),
+              radial-gradient(circle at 5% 80%, rgba(34, 197, 94, 0.3) 2px, transparent 2px),
+              radial-gradient(circle at 95% 60%, rgba(34, 197, 94, 0.4) 2px, transparent 2px),
+              radial-gradient(circle at 35% 10%, rgba(34, 197, 94, 0.4) 2px, transparent 2px),
+              radial-gradient(circle at 55% 90%, rgba(34, 197, 94, 0.3) 2px, transparent 2px),
+              radial-gradient(circle at 75% 15%, rgba(34, 197, 94, 0.5) 2px, transparent 2px)
+            `,
+            backgroundSize: '90px 90px',
+            opacity: 0.12,
+            transform: 'rotate(15deg)'
+          }}
+        />
+        
+        {/* Third layer with larger spacing for depth */}
+        <div 
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `
+              radial-gradient(circle at 20% 35%, rgba(45, 212, 191, 0.5) 3px, transparent 3px),
+              radial-gradient(circle at 40% 65%, rgba(45, 212, 191, 0.3) 3px, transparent 3px),
+              radial-gradient(circle at 60% 25%, rgba(45, 212, 191, 0.4) 3px, transparent 3px),
+              radial-gradient(circle at 80% 75%, rgba(45, 212, 191, 0.2) 3px, transparent 3px),
+              radial-gradient(circle at 10% 55%, rgba(45, 212, 191, 0.3) 3px, transparent 3px),
+              radial-gradient(circle at 90% 45%, rgba(45, 212, 191, 0.3) 3px, transparent 3px),
+              radial-gradient(circle at 30% 5%, rgba(45, 212, 191, 0.2) 3px, transparent 3px),
+              radial-gradient(circle at 70% 95%, rgba(45, 212, 191, 0.2) 3px, transparent 3px),
+              radial-gradient(circle at 50% 50%, rgba(45, 212, 191, 0.4) 3px, transparent 3px),
+              radial-gradient(circle at 5% 25%, rgba(45, 212, 191, 0.3) 3px, transparent 3px)
+            `,
+            backgroundSize: '110px 110px',
+            opacity: 0.08,
+            transform: 'rotate(-10deg)'
+          }}
+        />
+      </div>
+      
+      {/* Animated glowing orbs - positioned above the dotted background */}
+      <div className="absolute inset-0 z-10 overflow-hidden">
         <motion.div
           className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-r from-emerald-400/20 to-green-600/20 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"
           animate={{
@@ -153,8 +137,14 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <div className="inline-block mb-4 px-4 py-1.5 bg-emerald-900/50 text-emerald-300 rounded-full text-sm font-medium border border-emerald-700">
-            🎬 AI-Powered Caption Generator
+          <div className="inline-flex items-center mb-4 px-4 py-1.5 bg-emerald-900/50 text-emerald-300 rounded-full text-sm font-medium border border-emerald-700 space-x-2">
+            <Image 
+              src={process.env.NEXT_PUBLIC_LOGO_URL || "https://cdn-icons-png.flaticon.com/512/6565/6565893.png"} 
+              alt="Octopus-Clips Logo" 
+              width={20} 
+              height={20} 
+            />
+            <span>🎬 AI-Powered Caption Generator</span>
           </div>
           
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
