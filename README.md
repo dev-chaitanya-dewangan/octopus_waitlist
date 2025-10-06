@@ -1,8 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Waitlist Octopus
+
+A Next.js application for managing user waitlists with Clerk authentication and Supabase database.
 
 ## Getting Started
 
-First, run the development server:
+First, set up your environment variables:
+
+1. Create a `.env.local` file in the root directory with your Supabase credentials:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+   SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
+   ```
+
+2. Set up your Supabase database:
+   - Create a new Supabase project at [supabase.com](https://supabase.com)
+   - Copy your Project URL and Service Role Key to the environment variables
+   - Run the migration script in `database_schema/migration_script.sql` in your Supabase SQL editor
+
+Then, run the development server:
 
 ```bash
 npm run dev
@@ -16,18 +31,28 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Frontend**: Next.js 15 with App Router
+- **Authentication**: Clerk for user authentication and management
+- **Database**: Supabase PostgreSQL database
+- **Styling**: Tailwind CSS with shadcn/ui components
+- **Type Safety**: TypeScript
+
+## Database Schema
+
+The database schema is documented in `database_schema/README.md` and includes:
+- A `users` table for storing Clerk user information
+- A `waitlist` table for tracking waitlist entries with foreign key references
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+To learn more about the technologies used in this project:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API
+- [Clerk Documentation](https://clerk.com/docs) - user authentication
+- [Supabase Documentation](https://supabase.com/docs) - database and authentication
+- [Tailwind CSS](https://tailwindcss.com/docs) - utility-first CSS framework
 
 ## Deploy on Vercel
 
