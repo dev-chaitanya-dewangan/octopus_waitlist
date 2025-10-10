@@ -52,9 +52,9 @@ export default function FeaturesPage() {
                   </Button>
                 </Link>
               </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
   );

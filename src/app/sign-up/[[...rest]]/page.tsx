@@ -29,7 +29,6 @@ export default function SignUpPage() {
             }
           }}
           fallbackRedirectUrl="/"
-          signUpFallbackRedirectUrl="/"
           signInUrl="/sign-in"
           afterSignUpUrl="/dashboard"
         />

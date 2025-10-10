@@ -195,7 +195,7 @@ const Hero = () => {
                 <div className="text-2xl mb-2">👋</div>
                 <h3 className="text-xl font-semibold text-emerald-400 mb-2">Welcome back!</h3>
                 <p className="text-gray-300 mb-4">
-                  You're signed in as {user?.primaryEmailAddress?.emailAddress || (user?.fullName || "User")}.
+                  You&apos;re signed in as {user?.primaryEmailAddress?.emailAddress || (user?.fullName || "User")}.
                 </p>
                 <div className="space-y-3">
                   <Link href="/dashboard">
